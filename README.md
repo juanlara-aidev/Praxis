@@ -69,7 +69,7 @@ Praxis se actualiza sola. En la parte de arriba del panel de Praxis siempre vas 
 - Cuando estás al día, el botón aparece tenue (casi invisible).
 - Cuando hay versión nueva, el botón se pone azul brillante con el número de la versión nueva.
 
-En cualquiera de los dos casos, click en el botón → se descarga la versión más reciente → te ofrece recargar la ventana → listo. Tarda 5 segundos.
+En cualquiera de los dos casos, click en el botón → se descarga la versión más reciente → te ofrece recargar la ventana → listo. Tarda 5 segundos. Si tienes varias ventanas abiertas (por ejemplo, una con tu cuenta y otra con un perfil), recárgalas todas para que usen la misma versión: si tu ventana principal no muestra Praxis Control, recárgala.
 
 > 💡 ¿Algo raro pasa con la extensión? Dale click al botón de Actualizar aunque estés al día. Reinstala la última versión y arregla la mayoría de los problemas (archivos corruptos, ajustes que no se cargaron, lo que sea).
 
@@ -96,7 +96,7 @@ Si trabajas para varios clientes y cada uno tiene su propia cuenta de Claude o d
 
 Si no creas ningún perfil, no cambia nada: Praxis se ve y funciona igual que siempre, con tu cuenta de siempre (aparece como **Predeterminado**).
 
-Un perfil de cliente usa la cuenta de IA del cliente, pero **no sus conectores ni sus apps** (Gmail, Drive, Calendar, Notion… de su Claude o de su ChatGPT). Esos no se cargan dentro de su perfil, así que no ves ni tocas lo suyo por accidente. Los conectores de tu propia cuenta siguen en tu perfil predeterminado.
+Un perfil de cliente usa la cuenta de IA del cliente, pero **no sus conectores ni sus apps** (Gmail, Drive, Calendar, Notion… de su Claude o de su ChatGPT), y tampoco enciende el control remoto al iniciar. Esos no se cargan dentro de su perfil, así que no ves ni tocas lo suyo por accidente. Los conectores de tu propia cuenta siguen en tu perfil predeterminado.
 
 ### Cómo crear un perfil
 
@@ -125,18 +125,29 @@ Dentro del botón del perfil, elige **Usar siempre en este proyecto**. Desde ese
 
 Clic en el botón del perfil de arriba, clic en el perfil que quieres usar. El panel muestra el correo y el plan de cada cuenta, y las barras de uso son las de la cuenta que elegiste.
 
+### Cómo abrir un perfil en su propia ventana
+
+Si quieres tener dos cuentas abiertas al mismo tiempo (por ejemplo, tu cuenta en una ventana y la de un cliente en otra) o usar el panel oficial de Claude en Windows con la cuenta de un perfil:
+
+1. Abre el botón del perfil en la parte de arriba del panel (o **Cuentas de IA…** en el menú **⋯**).
+2. Elige **Abrir un perfil en otra ventana…** y selecciona el perfil.
+
+Praxis abre una ventana nueva de tu editor con tu carpeta actual, tu tema, tus atajos de teclado y tu acceso a Praxis ya activo, sin pedirte volver a entrar en el navegador.
+
+Esa ventana queda dedicada siempre a ese perfil: el panel oficial de Claude, las terminales nuevas, los agentes y las barras de uso usan esa cuenta, aunque tengas la misma carpeta abierta a la vez en tu ventana principal. Si desde esa ventana eliges otra cuenta (o **Predeterminado**), se abre en su propia ventana sin mezclar nada. Si cierras tu sesión de Praxis ahí, solo se cierra en esa ventana (para cerrarla en todas tus ventanas, hazlo desde tu ventana principal). Si al reabrir una ventana de perfil un chat que ya estaba abierto no muestra Praxis Control, abre un chat nuevo.
+
 ### Qué cubre y qué no
 
-Un perfil cubre todo lo que Praxis lanza por ti: Claude y Codex desde el panel, los sub-agentes (los ayudantes que trabajan por ti), GLM y DeepSeek, el panel oficial de Claude Code (menos en Windows, ver abajo) y las terminales nuevas que abras en ese proyecto (las terminales son las ventanas donde se escriben comandos).
+Un perfil cubre todo lo que Praxis lanza por ti: Claude y Codex desde el panel, los sub-agentes (los ayudantes que trabajan por ti), GLM y DeepSeek, el panel oficial de Claude Code (menos en tu ventana principal de Windows, ver abajo) y las terminales nuevas que abras en ese proyecto (las terminales son las ventanas donde se escriben comandos).
 
 Lo que **no** cubre:
 
-- **La extensión de Codex de VS Code.** Es de otra empresa y Praxis no puede cambiarle la cuenta. Sigue usando la cuenta de siempre.
-- **El panel oficial de Claude en Windows.** Ahí usa siempre tu cuenta predeterminada, porque Windows no deja que Praxis le cambie la cuenta. La terminal y los agentes de Praxis sí usan el perfil. En Mac, Linux y WSL el panel oficial sí usa el perfil.
+- **La extensión de Codex de VS Code en tu ventana principal.** Es de otra empresa y Praxis no puede cambiarle la cuenta ahí. Sigue usando la cuenta de siempre (si abres el perfil en su propia ventana, esa ventana sí arranca con la cuenta del perfil).
+- **El panel oficial de Claude en tu ventana principal de Windows.** En esa ventana principal usa siempre tu cuenta predeterminada, porque Windows no permite cambiarle la cuenta ahí mismo (las terminales nuevas y los agentes de Praxis sí usan el perfil). Para usar el panel oficial de Claude en Windows con la cuenta de un perfil, ábrelo con **Abrir un perfil en otra ventana…**. En Mac, Linux y WSL el panel oficial sí cambia de cuenta en la misma ventana.
 - **Las terminales que ya estaban abiertas.** Cierra esas terminales y abre una nueva después de cambiar de perfil.
 - **La barra de uso de Codex con una cuenta de perfil.** Sale solo cuando Codex responde en ese momento. Si no responde, ves que está conectado, sin barras.
 
-> 💡 Si en Windows ves que un ajuste que cambiaste dentro de un perfil no llega a tu cuenta de siempre, es normal: ahí algunos archivos se copian en vez de compartirse. Los cambios van de tu cuenta de siempre hacia el perfil, no al revés.
+> 💡 Si ves que un ajuste de Claude o de Codex que cambiaste dentro de un perfil no llega a tu cuenta de siempre, es normal: los cambios nuevos de tu cuenta principal llegan al perfil conservando lo que hayas ajustado dentro del perfil (sin copiar tus claves y manteniendo siempre el control remoto apagado), pero nunca van del perfil hacia tu cuenta principal.
 
 ### Si algo no sale
 
